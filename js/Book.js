@@ -10,4 +10,7 @@ function Book(title,author,pages,genre,isRead) {
     this.isRead = isRead
 }
 
+Book.prototype.addBookToLibrary = function (library) {
+    library.push(this)
+}
 

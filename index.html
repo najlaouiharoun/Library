@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/Book.js"></script>
-    <script src="js/libraryFunctions.js"></script>
+    <script src="js/Book.js" defer></script>
+    <script src="js/libraryFunctions.js" defer></script>
+    <script src="js/events.js" defer></script>
+
     <link rel="stylesheet" href="css/styles.css">
     <title>Document</title>
 </head>
@@ -13,10 +15,35 @@
         <h1>
             library
         </h1>
-        <button> add book</button>
+        <button id="showDialog" > add book</button>
 
     </header>
-    
+    <dialog id="formSpace">
+        <form>
+            <div>
+                <label for="title">book title*</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div>
+                <label for="author">book auther*</label>
+                <input type="text" id="author" name="author" required>
+            </div>
+            <div>
+                <label for="pages">book page count*</label>
+                <input type="text" id="pages" name="pages" required>
+            </div>
+            <div>
+                <label for="genre">book genre*</label>
+                <input type="text" id="genre" name="genre" required>
+            </div>
+            <div>
+                <label for="isRead">have you read this book?*</label>
+                <input type="text" id="isRead" name="isRead" required>
+            </div>
+            <button id="submitButton">save book</button>
+        </form>
+
+    </dialog>
     <main class="content">
         <div class="card">
             <h3>title</h3>

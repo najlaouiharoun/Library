@@ -1,22 +1,21 @@
 const library = []
 
-addBookToLibrary = function (library) {
-    const book = new Book("me","myself","95","comedy","no");
-    library.push(book)
-}
 
 displayBooks = function (library) {
+    const content = document.querySelector(".content")
+    content.replaceChildren()
+
     for (book of library){
         console.log(book)
         console.log(book.title)
 
-        const content = document.getElementsByClassName("content")[0]
+        
         const card = document.createElement("div")
         const title = document.createElement("h3")
         const author = document.createElement("p")
         const pageCount = document.createElement("p")
         const genre = document.createElement("p")
-        const isread = document.createElement("p")
+        const isRead = document.createElement("p")
 
         card.classList.add("card")
 
@@ -25,9 +24,9 @@ displayBooks = function (library) {
 
         card.appendChild(appendText(title, book.title))
         card.appendChild(appendText(author, book.author))
-        card.appendChild(appendText(pageCount, book.pageCount))
+        card.appendChild(appendText(pageCount, book.pages))
         card.appendChild(appendText(genre, book.genre))
-        card.appendChild(appendText(isread, book.isread))
+        card.appendChild(appendText(isRead, book.isRead))
         content.appendChild(card)
 
 
