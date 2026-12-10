@@ -1,12 +1,13 @@
-const showButton = document.getElementById("showDialog")
-const submitButton = document.getElementById("submitButton")
-const title = document.getElementById("title")
-const genre = document.getElementById("genre")
-const author = document.getElementById("author")
-const pages = document.getElementById("pages")
-const isRead = document.getElementById("isRead")
-const cofirmbtn = document.getElementById("confirmbtn")
-const formDialog = document.getElementById("formSpace")
+const showButton = document.querySelector(".showDialog")
+const submitButton = document.querySelector(".submitButton")
+const deleteButton = document.querySelector(".deleteButton")
+const title = document.querySelector(".title")
+const genre = document.querySelector(".genre")
+const author = document.querySelector(".author")
+const pages = document.querySelector(".pages")
+const isRead = document.querySelector(".isRead")
+const cofirmbtn = document.querySelector(".confirmbtn")
+const formDialog = document.querySelector(".formSpace")
 const form = document.querySelector("form")
 
 showButton.addEventListener("click", ()=>{formDialog.showModal()}
@@ -22,3 +23,4 @@ submitButton.addEventListener("click",(event)=>{
 form.addEventListener("submit",(event)=>{
     event.preventDefault();
 })
+

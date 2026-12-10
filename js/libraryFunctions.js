@@ -11,32 +11,48 @@ displayBooks = function (library) {
 
         
         const card = document.createElement("div")
-        const title = document.createElement("h3")
-        const author = document.createElement("p")
-        const pageCount = document.createElement("p")
-        const genre = document.createElement("p")
-        const isRead = document.createElement("p")
+        const deleteButton = document.createElement('button')
+
 
         card.classList.add("card")
 
+        const title = card.appendChild(createDisplay("h3", book.title))
+        const author =card.appendChild(createDisplay("p", book.author))
+        const pageCount =card.appendChild(createDisplay("p", book.pages))
+        const genre =card.appendChild(createDisplay("p", book.genre))
+        const isRead =card.appendChild(createDisplay("p", book.isRead))
 
+        deleteButton.innerText = "Remove book"
+        deleteButton.classList.add("delete")
+ 
 
+        deleteButton.dataset.indexNumber = book.id
 
-        card.appendChild(appendText(title, book.title))
-        card.appendChild(appendText(author, book.author))
-        card.appendChild(appendText(pageCount, book.pages))
-        card.appendChild(appendText(genre, book.genre))
-        card.appendChild(appendText(isRead, book.isRead))
+        card.appendChild(deleteButton)
         content.appendChild(card)
+        deleteButton.addEventListener("click",(event)=>{
+            target=event.target
+            if (target.classList.contains("delete")) {
+             
+                deleteBookFromLibrary(event.target.id,library)
+                displayBooks(library)   
+            }
 
+        })
 
 
 
     }
 }
 
-function appendText(element, text) {
+function createDisplay(type, text) {
+    element = document.createElement(type)
     const node = document.createTextNode(text)
     element.appendChild (node)
     return element
+}
+
+deleteBookFromLibrary = function (targetID,library) {
+    let index = library.findIndex((element)=> element.id === targetID)
+    library.pop(index)
 }
