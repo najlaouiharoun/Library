@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <script src="js/Book.js" defer></script>
     <script src="js/libraryFunctions.js" defer></script>
     <script src="js/events.js" defer></script>
-
     <link rel="stylesheet" href="css/styles.css">
     <title>Document</title>
 </head>
@@ -37,8 +39,9 @@
                 <input type="text" class="genre" name="genre" required>
             </div>
             <div>
-                <label for="isRead">have you read this book?*</label>
-                <input type="text" class="isRead" name="isRead" required>
+                <label for="isRead">have you read this book?</label>
+                <input type="checkbox" class="isRead" name="isRead">
+
             </div>
             <button class="submitButton">save book</button>
         </form>
@@ -46,12 +49,7 @@
     </dialog>
     <main class="content">
         <div class="card">
-            <h3>title template</h3>
-            <p>author template</p>
-            <p>page count template</p>
-            <p>genre template</p>
-            <p>have you read it?</p>
-
+            <h3>YOU HAVE NO BOOKS IN YOUR LIBRARY</h3>
         </div>
     </main>
 </body>

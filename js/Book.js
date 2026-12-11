@@ -14,3 +14,11 @@ Book.prototype.addBookToLibrary = function (library) {
     library.push(this)
 }
 
+Book.prototype.setRead = function () {
+    if (this.isRead === "no") {
+        this.isRead = "yes"
+        return this.isRead
+    }
+    this.isRead = "no"
+    return this.isRead
+}

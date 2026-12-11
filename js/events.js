@@ -13,14 +13,30 @@ const form = document.querySelector("form")
 showButton.addEventListener("click", ()=>{formDialog.showModal()}
 )
 
-submitButton.addEventListener("click",(event)=>{
-    const book = new Book(title?.value,author?.value,pages?.value,genre?.value,isRead?.value)
-    book.addBookToLibrary(library)
-    formDialog.close()
-    displayBooks(library)
-})
 
 form.addEventListener("submit",(event)=>{
     event.preventDefault();
+    if (isRead.checked) {
+        const book = new Book(title?.value,author?.value,pages?.value,genre?.value,"yes") 
+        book.addBookToLibrary(library)
+        formDialog.close()
+        displayBooks(library)
+    } else{
+        const book = new Book(title?.value,author?.value,pages?.value,genre?.value,"no")
+        book.addBookToLibrary(library)
+        formDialog.close()
+        displayBooks(library)
+    }
 })
 
+const deleteEvent = (event)=>{
+                deleteBookFromLibrary(event.target.dataset.indexNumber,library)
+                displayBooks(library)   
+
+        }
+
+const toggleReadEvent = (event)=>{
+                toggleBookReadFromLibrary(event.target.dataset.indexNumber,library)
+                displayBooks(library)   
+
+        }

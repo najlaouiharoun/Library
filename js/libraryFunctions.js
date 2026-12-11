@@ -12,42 +12,39 @@ displayBooks = function (library) {
         
         const card = document.createElement("div")
         const deleteButton = document.createElement('button')
+        const toggleButton = document.createElement('button')
 
 
         card.classList.add("card")
 
-        const title = card.appendChild(createDisplay("h3", book.title))
-        const author =card.appendChild(createDisplay("p", book.author))
-        const pageCount =card.appendChild(createDisplay("p", book.pages))
-        const genre =card.appendChild(createDisplay("p", book.genre))
-        const isRead =card.appendChild(createDisplay("p", book.isRead))
+        card.appendChild(createDisplay("h3","title:", book.title))
+        card.appendChild(createDisplay("p","author:", book.author))
+        card.appendChild(createDisplay("p","pages: ", book.pages))
+        card.appendChild(createDisplay("p","genre: ", book.genre))
+        card.appendChild(createDisplay("p","read:", book.isRead))
 
         deleteButton.innerText = "Remove book"
         deleteButton.classList.add("delete")
- 
-
         deleteButton.dataset.indexNumber = book.id
 
+        toggleButton.innerText = "toggle status"
+        toggleButton.classList.add("toggleRead")
+        toggleButton.dataset.indexNumber = book.id
+
+        card.appendChild(toggleButton)
         card.appendChild(deleteButton)
         content.appendChild(card)
-        deleteButton.addEventListener("click",(event)=>{
-            target=event.target
-            if (target.classList.contains("delete")) {
-             
-                deleteBookFromLibrary(event.target.id,library)
-                displayBooks(library)   
-            }
-
-        })
-
+        
+        deleteButton.addEventListener("click",deleteEvent)
+        toggleButton.addEventListener("click",toggleReadEvent)
 
 
     }
 }
 
-function createDisplay(type, text) {
+function createDisplay(type, message,content) {
     element = document.createElement(type)
-    const node = document.createTextNode(text)
+    const node = document.createTextNode(`${message} ${content}`)
     element.appendChild (node)
     return element
 }
@@ -55,4 +52,9 @@ function createDisplay(type, text) {
 deleteBookFromLibrary = function (targetID,library) {
     let index = library.findIndex((element)=> element.id === targetID)
     library.pop(index)
+}
+
+toggleBookReadFromLibrary = function (targetID,library) {
+    let index = library.findIndex((element)=> element.id === targetID)    
+    library[index].setRead()
 }
