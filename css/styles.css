@@ -85,6 +85,7 @@ main{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px,1fr) );
     gap: 20px;
+
 }
 .card{
     border: 1px solid black;
@@ -95,8 +96,11 @@ main{
     text-align: center;
     box-shadow: 0 4px 2px -2px gray;
     background-color: rgb(237, 220, 198);
+    overflow-x: hidden;
 
 }
+
+
 .card button{
   background-color: rgb(1, 58, 1);
   margin-left: 25%;
